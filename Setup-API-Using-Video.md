@@ -1,23 +1,21 @@
-## Video Processing and Face Recognition Wiki
-
-### Overview
+# Overview
 
 This Python script demonstrates a video processing pipeline using FastAPI for web API, OpenCV for video processing, RetinaFace for face detection, and DeepFace for facial recognition. The script allows users to upload a video file, processes the video frames, extracts faces, and generates facial representations. The processed data is then stored in a pickle file for further use.
 
-### Prerequisites
+# Prerequisites
 
 Before running the script, ensure you have the necessary dependencies installed. You can install them using the following:
 
 ```bash
-pip install opencv-python numpy fastapi tqdm deepface pyngrok uvicorn retinaface
+pip install -r requirements.txt
 ```
 
-### Usage
+# Usage
 
 1. **Run the Script:**
    - Execute the script by running the following command in your terminal:
      ```bash
-     python script_name.py
+     python SetupVideo.py
      ```
 
 2. **Upload Video File:**
@@ -34,13 +32,13 @@ pip install opencv-python numpy fastapi tqdm deepface pyngrok uvicorn retinaface
    - The recorded and processed frames are moved and cleaned up.
    - The "Recorded" and "Processing" folders are cleared after the necessary data has been extracted.
 
-### Configuration
+# Configuration
 
 - **Maximum Workers:** Adjust `FACE_MAX_WORKERS` and `PKL_MAX_WORKERS` for parallel processing.
 - **Face Detection Threshold:** Set `FACE_THRESHOLD` for face detection confidence threshold.
 - **Output Directories:** Customize folder names and paths for different stages of processing.
 
-### Ngrok Setup
+# Ngrok Setup
 
 To expose your FastAPI application to the public, provide your Ngrok authentication token:
 
@@ -48,7 +46,7 @@ To expose your FastAPI application to the public, provide your Ngrok authenticat
 ngrok.set_auth_token("YOUR_TOKEN_HERE")
 ```
 
-### Constants and Folders
+# Constants and Folders
 
 - **Folders:**
   - `RECORDED_FOLDER`: Folder for storing recorded video frames.
@@ -57,7 +55,7 @@ ngrok.set_auth_token("YOUR_TOKEN_HERE")
   - `PKL_FOLDER`: Folder for storing pickle files.
   - `UPLOADS_FOLDER`: Folder for uploading video files.
 
-### Classes
+# Classes
 
 1. **VideoManager:**
    - `generate_filename(count)`: Generates a filename for recorded frames.
@@ -75,7 +73,7 @@ ngrok.set_auth_token("YOUR_TOKEN_HERE")
    - `represent(img_path, model_name, ...)`: Extracts facial embeddings using DeepFace.
    - `Create_PKL(model_name, ...)`: Creates a pickle file with face representations from processed images.
 
-### FastAPI Endpoint
+# FastAPI Endpoint
 
 - **Endpoint:** `/processing_video`
   - **Parameters:**
@@ -85,21 +83,7 @@ ngrok.set_auth_token("YOUR_TOKEN_HERE")
   - **Functionality:**
     - Processes the uploaded video, extracts faces, generates facial representations, and stores them in a pickle file.
 
-### Additional Notes
+# Additional Notes
 
 - **Progress Bar:** Utilizes `tqdm` for displaying progress bars during processing.
 - **FastAPI and Ngrok:** FastAPI is used to create a web API, and Ngrok is used to expose the API to the public.
-
-### Acknowledgments
-
-- This script relies on the following libraries: OpenCV, NumPy, FastAPI, tqdm, DeepFace, RetinaFace, and pyngrok.
-
-### License
-
-This project is licensed under the [MIT License](LICENSE).
-
-### Author
-
-[Your Name]
-
-Feel free to customize this wiki according to your specific use case and preferences.
