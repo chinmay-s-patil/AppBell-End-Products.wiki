@@ -10,7 +10,7 @@ The base URL for the API is [base_url].
 This API does not currently require authentication. Ensure that you have the necessary permissions to access the API endpoints.
 
 #  Endpoints
-## 1. Process Video and Perform Face Recognition
+## 1. Process Video
 ### Endpoints:
 
 * **Method**: POST
