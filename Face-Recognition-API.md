@@ -10,35 +10,34 @@ The base URL for the API is [base_url].
 This API does not currently require authentication. Ensure that you have the necessary permissions to access the API endpoints.
 
 #  Endpoints
-## 1. Process Video
-### Endpoints:
+1. Process Video
 
-* **Method**: POST
-* **URL**: /process_video
+   - **Method**: POST
+   - **URL**: /process_video
 
-### Request Parameters:
+2. Request Parameters:
 
-* **bid (Body)**: Business ID (integer).
-* **video_file (File)**: Video file to be processed (multipart/form-data).
+   - **bid (Body)**: Business ID (integer).
+   - **video_file (File)**: Video file to be processed (multipart/form-data).
 
-### Response:
+3. Response:
 
-The API will return a JSON response containing the following information:
+   The API will return a JSON response containing the following information:
 
-* **ids**: List of recognized identities.
-* **idds**: Detailed information about each identity.
-* **counts**: Count of occurrences for each identity.
+   - **ids**: List of recognized identities.
+   - **idds**: Detailed information about each identity.
+   - **counts**: Count of occurrences for each identity.
 
 
-### Example:
+4. Example:
 
-```json
-{
-        "ids": ["identity_1", "identity_2", ...],
-        "idds": [["image_path_1", "identity_1"], ["image_path_2", "identity_2"], ...],
-        "counts": {"identity_1": 3, "identity_2": 2, ...}
-}
-```
+    ```json
+    {
+            "ids": ["identity_1", "identity_2", ...],
+            "idds": [["image_path_1", "identity_1"], ["image_path_2", "identity_2"], ...],
+            "counts": {"identity_1": 3, "identity_2": 2, ...}
+    }
+    ```
 
 # Example Usage
 ## Python Example using requests:
